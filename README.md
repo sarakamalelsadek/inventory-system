@@ -1,22 +1,22 @@
-# 🏬 Inventory Management API
+# 🏬 Inventory System API
 
-A simplified RESTful API built with Laravel to manage inventory across multiple warehouses. The system allows managing stock, tracking stock transfers, and monitoring low stock levels efficiently.
+A RESTful API built with Laravel to manage inventory across multiple warehouses, including stock tracking, transfers, and low stock monitoring.
 
 ---
 
 ## 🚀 Features
 
-- 🏢 Manage multiple **warehouses** with location data
-- 📦 Create and manage **inventory items** with SKU, name, price, etc.
-- 🔢 Track **stock quantity** per item per warehouse
-- 🔁 Handle **stock transfers** between warehouses
-- 🔍 Search items by name or price range
-- 📄 Paginated inventory listings with filters
-- ⚡️ **Cache** inventory listings for fast access
-- 📩 Trigger **low stock detection event** when quantity is low
-- ✅ Input validation and structured error responses
-- 🔐 **API authentication** with Laravel Sanctum
-- 🧪 Unit & feature tests for key functionality
+- Manage multiple **warehouses** with location data
+- Create and manage **inventory items** with SKU, name, price, etc.
+- Track **stock quantity** per item per warehouse
+- Handle **stock transfers** between warehouses
+- Search items by name or price range
+- Paginated inventory listings with filters
+- **Cache** inventory listings for fast access
+- Trigger **low stock detection event** when quantity is low
+- Input validation and structured error responses
+- **API authentication** with Laravel Sanctum
+- Unit & feature tests for key functionality
 
 ---
 ## ⚙️ Installation
@@ -77,7 +77,7 @@ php artisan queue:work
 - **Event**: `LowStockDetected`
   - Triggered when stock quantity falls below a threshold
 - **Listener**: `SendLowStockNotification`
-  - Logs the low stock detection (can be queued to send email)
+  - Queued listener responsible for handling low stock notifications.
 
 ---
 
@@ -85,9 +85,7 @@ php artisan queue:work
 
 We use **Laravel Sanctum** for token-based API authentication.
 
-To authenticate:
-- Register/Login and get your token
-- Use `Authorization: Bearer {token}` in all requests
+All endpoints are protected using Laravel Sanctum (Bearer token authentication).
 
 ---
 
